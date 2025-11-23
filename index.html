@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,18 +9,43 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-    <div class="container">
+    <div class="container" id="auth-container">
         <header>
-            <h1>My Tasks</h1>
-            <p>Stay organized and productive</p>
+            <h1>Welcome</h1>
+            <p>Sign in to manage your tasks</p>
         </header>
-        
-        <div class="input-group">
-            <input type="text" id="todo-input" placeholder="Add a new task...">
-            <button id="add-btn">Add</button>
+        <div class="input-group" style="flex-direction: column;">
+            <input type="email" id="email" placeholder="Email" style="width: 100%;">
+            <input type="password" id="password" placeholder="Password" style="width: 100%;">
+            <div style="display: flex; gap: 10px; width: 100%;">
+                <button id="login-btn" style="flex: 1;">Log In</button>
+                <button id="signup-btn" style="flex: 1; background-color: var(--bg-gradient-end);">Sign Up</button>
+            </div>
         </div>
+        <p id="auth-message" style="text-align: center; margin-top: 10px; font-size: 0.9rem;"></p>
+    </div>
+
+    <div class="container" id="app-container" style="display: none;">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h1>My Tasks</h1>
+                <button id="logout-btn"
+                    style="padding: 8px 16px; font-size: 0.8rem; background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary);">Logout</button>
+            </div>
+            <p id="user-email" style="margin-top: 5px;">Stay organized and productive</p>
+        </header>
+
+        <div class="input-group">
+            <input type="text" id="new-task" placeholder="Add a new task...">
+            <button id="add">Add</button>
+        </div>
+
+        <div class="loader" id="loader"></div>
+        <div class="empty-state" id="empty-state">No tasks yet! Add one above.</div>
 
         <ul id="todo-list">
             <!-- Tasks will be added here -->
@@ -28,4 +54,5 @@
 
     <script src="script.js" type="module"></script>
 </body>
+
 </html>
